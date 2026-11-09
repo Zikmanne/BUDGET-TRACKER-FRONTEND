@@ -11,6 +11,10 @@ export default function Sidebar() {
           Home
         </NavLink>
 
+       <NavLink to="/MyPlan" className="sidebar-link">
+          My Plan
+        </NavLink>
+
         <NavLink to="/create-plan" className="sidebar-link">
           Create plan
         </NavLink>
