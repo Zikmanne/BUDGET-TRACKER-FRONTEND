@@ -52,7 +52,7 @@ export default function MyPlan() {
         <span className="category-left">₦71,300 left</span>
 
         <div className="categories-summary">
-          <span>Transport</span>
+          <span>Transportation</span>
           <span>₦8,000 / ₦90,000</span>
         </div>
 
@@ -68,7 +68,7 @@ export default function MyPlan() {
         <span className="category-left">₦26,500 left</span>
 
         <div className="categories-summary">
-          <span>Groceries</span>
+          <span>Housing Support</span>
           <span>₦8,000 / ₦45,000</span>
         </div>
 
@@ -122,7 +122,52 @@ export default function MyPlan() {
 
       </div>
 
-      <div className="myPlan-History"></div>
+      <div className="myPlan-expense-history">
+
+        <h3>This month's expenses</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th> DATE </th>
+              <th> DESCRIPTION </th>
+              <th> CATEGORY </th>
+              <th> AMOUNT </th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>11 Nov 2026</td>
+            <td>Rice and Beans</td>
+            <td>Feeding</td>
+            <td>₦3,700</td>
+          </tr>
+
+          <tr>
+            <td>11 Nov 2026</td>
+            <td>Tues T-Fare</td>
+            <td>Transportation</td>
+            <td>₦8,000</td>
+          </tr>
+
+          <tr>
+           <td>11 Nov 2026</td>
+            <td>Tues Data</td>
+            <td>Internet</td>
+            <td>₦3,500</td>
+          </tr>
+
+          <tr>
+            <td>11 Nov 2026</td>
+            <td>Toothpaste</td>
+            <td>Personal Care</td>
+            <td>₦8,000</td>
+          </tr>
+
+            </tbody>
+        </table>
+
+      </div>
     </div>
   );
 }
