@@ -381,12 +381,13 @@
 
 /* ---------- Buttons ---------- */
 .plan-page .btn-primary {
-  display: inline-flex;
+  display: flex;
+  width: 150px;
   align-items: center;
   justify-content: center;
   gap: 8px;
   height: 44px;
-  padding: 0 20px;
+  padding: 0 10px;
   border: 0;
   border-radius: 14px;
   background: var(--accent);
@@ -546,7 +547,34 @@
   }
 
   .plan-page .btn-lg {
-    width: 100%;
+    width: 10px;
+  }
+
+
+  .plan-saved-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.97);
+    animation: plan-saved-fade 0.2s ease-out;
+  }
+
+
+  .plan-saved-svg{
+    width: 160px;
+    height: 160px;
+    animation: plan-saved-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  .plan-saved-disc{
+    fill: #16a34a;
   }
 }
 

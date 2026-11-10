@@ -1,5 +1,5 @@
 import { useState } from "react";
-import '../../styles/CreatePlan.css';
+import "../../styles/CreatePlan.css";
 
 
 // Money is handled as decimals with two places (e.g. 1500.50).
@@ -122,7 +122,7 @@ export default function CreatePlan() {
     <div className="plan-page">
       <header className="plan-header">
         <h1>Create plan</h1>
-        <p>Decide where this month's income goes before you spend it.</p>
+        <p>Decide where this month&rsquo;s income goes before you spend it.</p>
       </header>
 
       {/* Hero summary */}
@@ -150,7 +150,6 @@ export default function CreatePlan() {
             }}
           />
         </div>
-
 
         <div
           className={`alloc-bar ${isOver ? "is-over" : ""}`}
@@ -303,6 +302,24 @@ export default function CreatePlan() {
           </button>
         </div>
       </div>
+
+      <div 
+      className="plan-saved-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="plan-saved-title"
+      onClick={()=> setShowSuccess(false)}
+      >
+
+      <svg className="plan-saved-svg" viewBox="0 0 52 52" aria-hidden="true">
+        <circle className="plan-saved-disc" cx="26" r="26"/>
+        <path className="plan-saved-check" d="M14 2718 8 16-17"/>
+      </svg>
+      <h2>
+        Plan Saved
+      </h2>
+            </div>
+
     </div>
   );
 }
