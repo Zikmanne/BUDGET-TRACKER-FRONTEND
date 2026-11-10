@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import '../../styles/CreatePlan.css';
-
 
 // Money is handled as decimals with two places (e.g. 1500.50).
 // Sums are done in whole kobo internally so there are no rounding errors.
@@ -23,6 +22,10 @@ const starterCategories = [
   { id: 3, name: "Internet", budget: "" },
   { id: 4, name: "Housing support", budget: "" },
 ];
+
+// Hard-coded mode: there is no backend, so the saved plan is kept here, in memory.
+// It survives moving between pages, but a browser refresh clears it.
+let savedPlan = null;
 
 const TrashIcon = () => (
   <svg
@@ -59,9 +62,21 @@ const PlusIcon = () => (
 );
 
 export default function CreatePlan() {
-  const [income, setIncome] = useState("");
-  const [categories, setCategories] = useState(starterCategories);
+  // If a plan was already saved, open the page with it, read-only
+  const [income, setIncome] = useState(savedPlan ? savedPlan.income : "");
+  const [categories, setCategories] = useState(
+    savedPlan ? savedPlan.categories : starterCategories
+  );
+  const [locked, setLocked] = useState(savedPlan !== null);
   const [saved, setSaved] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  // The green tick closes by itself after a moment
+  useEffect(() => {
+    if (!showSuccess) return;
+    const timer = setTimeout(() => setShowSuccess(false), 2400);
+    return () => clearTimeout(timer);
+  }, [showSuccess]);
 
   const incomeKobo = toKobo(income);
   const allocatedKobo = categories.reduce((sum, c) => sum + toKobo(c.budget), 0);
@@ -81,10 +96,12 @@ export default function CreatePlan() {
       status = { label: "Fully allocated", tone: "done" };
     else status = { label: "In progress", tone: "neutral" };
   }
+  if (locked) status = { label: "Locked", tone: "done" };
 
   const touch = () => setSaved(false);
 
   const updateCategory = (id, field, value) => {
+    if (locked) return;
     touch();
     setCategories((list) =>
       list.map((c) => (c.id === id ? { ...c, [field]: value } : c))
@@ -92,6 +109,7 @@ export default function CreatePlan() {
   };
 
   const addCategory = () => {
+    if (locked) return;
     touch();
     setCategories((list) => [
       ...list,
@@ -100,12 +118,13 @@ export default function CreatePlan() {
   };
 
   const removeCategory = (id) => {
+    if (locked) return;
     touch();
     setCategories((list) => list.filter((c) => c.id !== id));
   };
 
   const handleSave = () => {
-    if (!canSave) return;
+    if (!canSave || locked) return;
     const plan = {
       income: incomeKobo / 100,
       categories: categories.map((c) => ({
@@ -113,9 +132,14 @@ export default function CreatePlan() {
         budget: toKobo(c.budget) / 100,
       })),
     };
-    // TODO: replace with the real API call from src/api/budgets.js
+
     console.log("Plan ready to send to the backend:", plan);
+
+    // Remember the plan so the page opens locked next time
+    savedPlan = { income, categories };
     setSaved(true);
+    setLocked(true);
+    setShowSuccess(true);          // big green tick in the middle of the screen
   };
 
   return (
@@ -124,6 +148,13 @@ export default function CreatePlan() {
         <h1>Create plan</h1>
         <p>Decide where this month's income goes before you spend it.</p>
       </header>
+
+      {locked && !showSuccess && (
+        <p className="plan-locked-note" role="status">
+          You already have a plan for this month. It is shown below for
+          reference. You can't create another plan or change it.
+        </p>
+      )}
 
       {/* Hero summary */}
       <section className="plan-hero" aria-label="Plan summary">
@@ -144,6 +175,7 @@ export default function CreatePlan() {
             step="0.01"
             placeholder="0.00"
             value={income}
+            readOnly={locked}
             onChange={(e) => {
               touch();
               setIncome(e.target.value);
@@ -189,7 +221,7 @@ export default function CreatePlan() {
           </div>
         </dl>
 
-        {incomeKobo === 0 && (
+        {incomeKobo === 0 && !locked && (
           <p className="hero-note">
             Enter your monthly income to start planning.
           </p>
@@ -208,7 +240,12 @@ export default function CreatePlan() {
           <h2>
             Categories <span className="count">{categories.length}</span>
           </h2>
-          <button type="button" className="btn-primary" onClick={addCategory}>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={addCategory}
+            disabled={locked}
+          >
             <PlusIcon /> Add category
           </button>
         </div>
@@ -235,6 +272,7 @@ export default function CreatePlan() {
                   aria-label="Category name"
                   placeholder="Category name"
                   value={c.name}
+                  readOnly={locked}
                   onChange={(e) => updateCategory(c.id, "name", e.target.value)}
                 />
 
@@ -248,20 +286,23 @@ export default function CreatePlan() {
                     aria-label={`Budget for ${c.name || "category"}`}
                     placeholder="0.00"
                     value={c.budget}
+                    readOnly={locked}
                     onChange={(e) =>
                       updateCategory(c.id, "budget", e.target.value)
                     }
                   />
                 </div>
 
-                <button
-                  type="button"
-                  className="btn-icon"
-                  onClick={() => removeCategory(c.id)}
-                  aria-label={`Delete ${c.name || "category"}`}
-                >
-                  <TrashIcon />
-                </button>
+                {!locked && (
+                  <button
+                    type="button"
+                    className="btn-icon"
+                    onClick={() => removeCategory(c.id)}
+                    aria-label={`Delete ${c.name || "category"}`}
+                  >
+                    <TrashIcon />
+                  </button>
+                )}
 
                 <div className="cat-meter">
                   <div className="meter-track">
@@ -285,24 +326,42 @@ export default function CreatePlan() {
         </div>
 
         <div className="bar-actions">
-          {hasEmptyName && (
+          {hasEmptyName && !locked && (
             <span className="bar-hint">Name every category to save.</span>
           )}
-          {saved && (
-            <span className="bar-saved" role="status">
-              Plan saved
-            </span>
+          {canSave && !locked && (
+            <span className="bar-hint">Saving locks your plan for this month.</span>
           )}
           <button
             type="button"
             className="btn-primary btn-lg"
             onClick={handleSave}
-            disabled={!canSave}
+            disabled={!canSave || locked}
           >
-            Save plan
+            {locked ? "Plan locked" : "Save plan"}
           </button>
         </div>
       </div>
+
+      {/* "Plan saved": big green tick in the middle of the screen */}
+      {showSuccess && (
+        <div
+          className="plan-saved-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="plan-saved-title"
+          onClick={() => setShowSuccess(false)}
+        >
+          <svg className="plan-saved-svg" viewBox="0 0 52 52" aria-hidden="true">
+            <circle className="plan-saved-disc" cx="26" cy="26" r="26" />
+            <path className="plan-saved-check" d="M14 27l8 8 16-17" />
+          </svg>
+          <h2 id="plan-saved-title" className="plan-saved-title">
+            Plan saved
+          </h2>
+          <p className="plan-saved-text">Your plan for this month is locked.</p>
+        </div>
+      )}
     </div>
   );
 }

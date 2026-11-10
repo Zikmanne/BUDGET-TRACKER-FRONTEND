@@ -1,0 +1,360 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+
+.myPlan-page {
+  max-width: 880px;
+  margin: 0 auto;
+  color: #0a0a0a;
+  background-color: #f9f9f9;
+  padding: 40px 20px 32px;
+  text-align: left; /* overrides the centred default from the Vite template */
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.myPlan-page h1 {
+    color: #0a0a0a;
+    font-size: 32px;
+    margin-bottom: -12px;
+    font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.myPlan-page p {
+    color: #79797f;
+    font-size: 16px;
+     letter-spacing: -0.03em;
+}
+
+.myPlan-page p small {
+    color: #b80012;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.myPlan-income-display {
+    color: white;
+    background-color: black;
+  border-radius: 28px;
+  padding: 100px;
+  padding-bottom: 20px;
+  margin-top: 25px;
+  
+}
+
+.display-amount {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    margin-top: -70px;
+    margin-left: -70px;
+}
+
+.display-amount .display-label {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #79797f;
+
+}
+
+.display-amount .display-value {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 10px;
+
+}
+
+.display-value small {
+    font-size: 33px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-right: 5px;
+    color: #79797f;
+
+}
+
+.dividing-line{
+    display: block;
+    background-color: #2a2727;
+    border: 1.5px;
+    width: 810px;
+    height: 1px;
+    margin-left: -65px;
+    margin-top: 10px;
+    /* margin: 20px 0; */
+}
+
+.display-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    margin-left: -70px;
+    margin-right: -70px;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    margin-top: 20px;
+    margin-left: 0px;
+    width: 100%;
+}
+
+.stats span:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #79797f;
+}
+
+.stats span:last-child {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 10px;
+}
+
+.myPlan-income-display p {
+    color: #79797f;
+    font-size: 16px;
+    letter-spacing: -0.03em;
+    margin-top: 40px;
+    margin-left: -70px;
+}
+
+.myPlan-categories {
+    display: block;
+    justify-content: space-between;
+    color: #0a0a0a;
+    background-color: #ffffff;
+    margin-top: 30px;
+    border-radius: 28px;
+    padding: 50px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.myPlan-categories h3 {
+    color: #0a0a0a;
+    font-size: 20px;
+    margin-top: 0px;
+    font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-left: -20px
+}
+
+
+.myPlan-categories .categories-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    /* background-color: #f9f9f9; */
+    margin-top: 20px;
+    margin-left: -20px;
+    margin-right: -10px;
+}
+
+.categories-summary span:first-child {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: #b80012;
+    
+}
+
+
+.categories-summary span:last-child {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    color: #0a0a0a;
+}
+
+.category-left {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 690px;
+    margin-top: 10px;
+    color: #79797f;
+}
+
+.dividing-category-line1{
+    display: block;
+    background-color: #79797f;
+    border: 0px;
+    width: 763px;
+    height: 6px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 8px;
+    border-left: 35px solid #0a0a0a;
+}
+
+.dividing-category-line2{
+    display: block;
+    background-color: #79797f;
+    border: 0px;
+    width: 745px;
+    height: 6px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 8px;
+    border-left: 53px solid #0a0a0a;
+}
+
+.dividing-category-line3{
+    display: block;
+    background-color: #79797f;
+    border: 0px;
+    width: 763px;
+    height: 6px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 8px;
+    border-left: 35px solid #0a0a0a;
+}
+
+.dividing-category-line4{
+    display: block;
+    background-color: #79797f;
+    border: 0px;
+    width: 597px;
+    height: 6px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 8px;
+    border-left: 200px solid #0a0a0a;
+}
+
+.dividing-category-line5{
+    display: block;
+    background-color: #79797f;
+    border: 0px;
+    width: 500px;
+    height: 6px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 8px;
+    border-left: 300px solid #0a0a0a;
+}
+
+.myPlan-log{
+   
+    
+    color: #0a0a0a;
+    background-color: #ffffff;
+    margin-top: 30px;
+    border-radius: 28px;
+    padding: 50px;
+    padding-top: 20px;
+    /* padding-bottom: 60px; */
+    
+}
+
+.Log-Expense{
+    display: flex;
+    gap: 30px;
+   
+
+
+}
+
+.myPlan-log h3{
+     font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-left: -10px;
+}
+
+.Log-Expense label{
+    display: block;
+    font-size: 16px;
+    margin-left:-10px ;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-bottom:3px
+}
+
+.Log-Expense span{
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-left: -10px;
+    letter-spacing: -0.03em;
+    margin-bottom:3px
+}
+
+.log-expense-description span{
+
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-left: -10px;
+    letter-spacing: -0.03em;
+    margin-top:30px
+  
+}
+
+.log-expense-description input{
+      width: 100%;
+      height: 40px; 
+      border: 10;
+      margin-left: -10px;
+      border-radius: 10px;
+      border-color: #0a0a0a;
+      margin-top:9px
+}
+
+.description::placeholder{
+    font-size: 13px;
+    font-weight: 500;
+    padding-left: 10px;
+}
+
+button{    
+
+justify-content: right;
+width: 785px;
+color: #fefefe;
+background-color: #b80012;
+font-size: 16px;
+font-weight: 700;
+border: 0px;
+border-radius: 8px;
+padding: 10px;
+margin-left: -10px;
+margin-top: 10px;
+}
+
+.log-expense-category select{
+    margin-left: -10px;
+    padding: 10px;
+    width: 200px;
+    border-radius: 10px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.log-expense-category select option{
+    font-size: 100px;
+    
+}
+
+
+.log-expense-input{
+    margin-left:-10px;
+    padding: 10px;
+    width: 200px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
