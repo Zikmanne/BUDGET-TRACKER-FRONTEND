@@ -96,7 +96,7 @@ export default function Register() {
             <button
                 type="button"
                 className="auth-button"
-                onClick={() => (window.location.href = "/login")}
+                onClick={() => (window.location.href = "/categories")}
                 >
                 Sign Up
             </button>

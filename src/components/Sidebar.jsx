@@ -21,7 +21,7 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        <Link to="/" className="logout-btn">
+        <Link to="/login" className="logout-btn">
           Sign out
         </Link>
       </div>

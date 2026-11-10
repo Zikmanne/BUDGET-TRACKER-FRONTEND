@@ -37,7 +37,7 @@ import '../../styles/Categories.css'
 
   function handleContinue() {
     console.log('Selected categories:', selected)
-    navigate('/')
+    navigate('/home')
   }
 
   return (
